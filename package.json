@@ -1,0 +1,24 @@
+{
+  "dependencies": {
+    "parcel": "^2.16.4",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "name": "react",
+  "description": "//This is the app",
+  "version": "1.0.0",
+  "scripts": {
+    "start":"parcel index.html",
+    "test": " jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hariharan1430/React.git"
+  },
+  "author": "Hari",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Hariharan1430/React/issues"
+  },
+  "homepage": "https://github.com/Hariharan1430/React#readme"
+}

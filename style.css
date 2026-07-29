@@ -1,21 +1,156 @@
 *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
 }
 
 body{
-    background-color: black;
+    background:#f5f5f5;
 }
 
-#div1{
-    background-color: wheat;
-    color: black;
-    width: 200px;
-    height: 200px;
-    text-align: center;
-    
+/* Root */
+
+#root{
+    width:100%;
 }
-.heading1{
-    background-color: yellow;
+
+/* ================= HEADER ================= */
+
+.header{
+    width:100%;
+    height:80px;
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 60px;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+    position:sticky;
+    top:0;
+}
+
+.logoDiv{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.image{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+}
+
+.logoDiv h2{
+    color:#ff5722;
+}
+
+.navMenu{
+    display:flex;
+    list-style:none;
+    gap:35px;
+}
+
+.navMenu li{
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.navMenu li:hover{
+    color:#ff5722;
+}
+
+/* ================= MAIN ================= */
+
+.mainContainer{
+    width:90%;
+    margin:40px auto;
+    min-height: 100vh;
+}
+
+.searchBar{
+    display:flex;
+    justify-content:center;
+    margin-bottom:40px;
+}
+
+.searchBar input{
+    width:450px;
+    padding:15px;
+    border-radius:30px;
+    border:1px solid gray;
+    outline:none;
+    font-size:16px;
+}
+
+.searchBar input:focus{
+    border:2px solid #ff5722;
+}
+
+/* ================= CARD SECTION ================= */
+
+.cardContainer{
+    display:flex;
+    justify-content:center;
+    gap:35px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:300px;
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.foodImage{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.cardContent{
+    padding:18px;
+}
+
+.cardContent h2{
+    margin-bottom:10px;
+    color:#333;
+}
+
+.cardContent p{
+    color:gray;
+    margin-bottom:12px;
+}
+
+.cardContent h4{
+    color:green;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+    margin-top:50px;
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.footer h3{
+    margin-bottom:10px;
+}
+
+.footer p{
+    color:#bbb;
 }
