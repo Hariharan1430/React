@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Header_LOGO } from "../utils/constants";
 
 const Header = () => {
@@ -14,9 +15,9 @@ const Header = () => {
 
       <nav>
         <ul className="navMenu">
-          <li>Home</li>
-          <li>About</li>
-          <li>Offers</li>
+          <li><Link to="/">Home</Link></li>
+          <li><Link to="/about">About us</Link></li>
+          <li><Link to="/contact">Contact</Link></li>
           <li>Contact</li>
         </ul>
       </nav>

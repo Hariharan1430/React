@@ -1,35 +1,24 @@
-
+import { CDN_URL } from "../utils/constants";
 
 const Cart = ({ givingdata }) => {
-  
+  const { name, cuisines, avgRating, cloudinaryImageId } =
+    givingdata?.info;
+
   return (
     <div className="card">
       <img
-        src={givingdata.image}
-        alt={givingdata.hotel}
+        src={CDN_URL + cloudinaryImageId}
+        alt={name}
         className="foodImage"
       />
 
       <div className="cardContent">
-        <h2>{givingdata.hotel}</h2>
-        <p>{givingdata.food}</p>
-        <h4>⭐ {givingdata.rating}</h4>
+        <h2>{name}</h2>
+        <p>{cuisines.join(", ")}</p>
+        <h4>⭐ {avgRating}</h4>
       </div>
     </div>
   );
 };
-
-// const Cart = ({ givingdata }) => {
-//   const { image, hotel, food, rating } = givingdata ?? {};
-
-//   return (
-//     <div className="card">
-//       <img src={image} alt={hotel} className="foodImage" />
-//       <h2>{hotel}</h2>
-//       <p>{food}</p>
-//       <h4>⭐ {rating}</h4>
-//     </div>
-//   );
-// };
 
 export default Cart;
