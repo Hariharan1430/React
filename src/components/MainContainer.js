@@ -2,11 +2,14 @@ import Cart from "./Cart";
 import { useEffect, useState } from "react";
 import Shimmer from "./shimmer";
 import { API_URL } from "../utils/constants";
+import { Link } from "react-router-dom";
+import useStatus from "../utils/useStatus";
 
 const MainContainer = () => {
   const [carddata, setcarddata] = useState([]);
   const [allCardData, setAllCardData] = useState([]);
   const [search, setSearch] = useState("");
+  const status=useStatus();
 
   useEffect(() => {
     fetchData();
@@ -15,13 +18,17 @@ const MainContainer = () => {
   const fetchData = async () => {
     const data = await fetch(API_URL);
     const json = await data.json();
-
     const restaurants =
-       json?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants
-
-    setcarddata(restaurants);
+        json?.data?.data?.cards?.[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
+     setcarddata(restaurants);
     setAllCardData(restaurants);
+    
   };
+
+  if(status===false){
+    return <h1>Your are offline!! Turn on network</h1>
+  }
+
 
   return carddata.length === 0 ? (
     <Shimmer />
@@ -76,7 +83,7 @@ const MainContainer = () => {
 
       <div className="cardContainer">
         {carddata.map((res) => (
-          <Cart key={res.info.id} givingdata={res} />
+          <Link to={"/resturant/"+res.info.id} key={res.info.id}><Cart  givingdata={res} /></Link>
         ))}
       </div>
     </main>

@@ -23,3 +23,8 @@ React Fiber → The engine that schedules and performs those updates efficiently
 8.cors
 9.Routes(client side route and server side route)
 10.single page application
+11.Routes on inside components using useParams,dynamical routing of a compent using multiple data from api
+12.class in react(constructor,render,getmounted,updatedwit,unmount)
+13.custom hooks(single responsebilty princple)
+14.linter for react rules
+15.optimising app use lazy loading for a component(chunking)

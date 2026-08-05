@@ -145,6 +145,9 @@ body{
     color:white;
     text-align:center;
     padding:30px;
+    position: sticky;
+    bottom: 0;
+    width: 100%;    
 }
 
 .footer h3{
@@ -198,4 +201,106 @@ body{
 
 .small {
   width: 40%;
+}
+
+/* ================= restaurant-page ================= */
+
+.restaurant-page {
+  width: 80%;
+  margin: 30px auto;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.restaurant-header {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0px 3px 12px rgba(0, 0, 0, 0.12);
+  margin-bottom: 30px;
+}
+
+.restaurant-header h1 {
+  font-size: 35px;
+  color: #222;
+}
+
+.restaurant-header p {
+  margin-top: 8px;
+  color: #666;
+  font-size: 17px;
+}
+
+.restaurant-details {
+  display: flex;
+  gap: 20px;
+  margin-top: 18px;
+  font-weight: bold;
+  color: #444;
+}
+
+.menu-heading {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.1);
+  transition: 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.menu-content {
+  width: 75%;
+}
+
+.menu-content h3 {
+  color: #222;
+  margin-bottom: 10px;
+}
+
+.menu-content p {
+  color: gray;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.menu-content h4 {
+  color: green;
+}
+
+.menu-card img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.user-card{
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 500px;
+    height: 200px;
+    border-radius: 3px;
+    border: 2px solid black;
+}
+
+.about-conatiner{
+  min-height: 100vh;
 }
