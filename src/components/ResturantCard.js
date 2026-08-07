@@ -1,49 +1,55 @@
-import { useEffect, useState } from "react";
-import Shimmer from "./Shimmer";
+import { useState } from "react";
 import { useParams } from "react-router-dom";
-import { RES_API } from "../utils/constants";
 import useFetchResCard from "../utils/useFetchResCard";
+import ItemsHeader from "./ItemsHeader";
+import styles from "../styles/RestaurantCard.module.css";
 
 const RestaurantCard = () => {
-  const {resid}  = useParams();
-  const resInfo=useFetchResCard(resid);
+  const { resid } = useParams();
+  const resInfo = useFetchResCard(resid);
 
+  // Stores which accordion is currently open
+  const [showIndex, setShowIndex] = useState(null);
 
+  if (resInfo === null) return null;
 
-  if (resInfo === null) return <Shimmer />;
+  const { name, locality, avgRating, costForTwo, areaName } =
+    resInfo?.cards[2]?.card?.card?.info;
 
-  const {name,locality,avgRating,costForTwo,areaName} = resInfo?.cards[2]?.card?.card?.info;
-
-  const menu = resInfo.cards[4].groupedCard.cardGroupMap.REGULAR.cards
-    .filter(
+  const categories =
+    resInfo?.cards[4]?.groupedCard?.cardGroupMap?.REGULAR?.cards.filter(
       (item) =>
         item.card?.card?.["@type"] ===
-        "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
-    )
-    .flatMap((item) => item.card.card.itemCards);
+        "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory"
+    );
 
   return (
-    <div className="menu">
-      <h1>{name}</h1>
+    <div className={styles.container}>
+      <div className={styles.restaurantInfo}>
+        <h1>{name}</h1>
 
-      <p>
-        {locality}, {areaName}
-      </p>
+        <p>
+          {locality}, {areaName}
+        </p>
 
-      <p>
-        ⭐ {avgRating} • {costForTwo}
-      </p>
+        <p>
+          ⭐ {avgRating} • {costForTwo}
+        </p>
+      </div>
 
-      <h2>Menu</h2>
-
-      <ul>
-        {menu.map((items) => (
-          <li key={items.card.info.id}>
-            {items.card.info.name}-@RS:
-            {(items.card.info.price || items.card.info.defaultPrice) / 100}
-          </li>
+      <div className={styles.menuContainer}>
+        {categories.map((category, index) => (
+          <ItemsHeader
+            key={category.card.card.title}
+            title={category.card.card.title}
+            items={category.card.card.itemCards}
+            showitems={showIndex === index}
+            setindexes={() =>
+              setShowIndex(showIndex === index ? null : index)
+            }
+          />
         ))}
-      </ul>
+      </div>
     </div>
   );
 };

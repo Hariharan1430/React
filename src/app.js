@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import ReactDOM from "react-dom/client";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -9,18 +9,32 @@ import Error from "./components/Error";
 import About from "./components/About";
 import ResturantCard from "./components/ResturantCard";
 import Shimmer from "./components/shimmer";
+import UserContaxt from "./utils/UserContext";
 // import Grocery from "./components/Grocery";
 
 const Grocery=lazy(()=>import("./components/Grocery"));
 
 
 const App = () => {
+
+  const [username,setUsername]=useState("HI");
+  useEffect(()=>{
+    const data={
+      name:"Hariharan"
+    }
+    setUsername(data.name)
+  },[])
   return (
+    <UserContaxt.Provider value={{initialName:username,setUsername}}> 
     <>
+     {/* <UserContaxt.Provider value={{initialName:"Arun"}}>  */}
       <Header />
+       {/* </UserContaxt.Provider> */}
       <Outlet />
       <Footer />
+      
     </>
+    </UserContaxt.Provider>
   );
 };
 

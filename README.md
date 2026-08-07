@@ -25,6 +25,8 @@ React Fiber → The engine that schedules and performs those updates efficiently
 10.single page application
 11.Routes on inside components using useParams,dynamical routing of a compent using multiple data from api
 12.class in react(constructor,render,getmounted,updatedwit,unmount)
-13.custom hooks(single responsebilty princple)
+13.custom hooks(single responsebilty princple)-code maintainablity,code reuseabilty and testing is easy
 14.linter for react rules
 15.optimising app use lazy loading for a component(chunking)
+16.Higher order component(how datalayer works with ui)
+

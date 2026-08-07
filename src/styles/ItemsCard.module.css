@@ -1,0 +1,36 @@
+.container {
+  padding: 0 20px;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0;
+  border-top: 1px solid #e5e5e5;
+}
+
+.details {
+  width: 75%;
+}
+
+.details h4 {
+  margin-bottom: 8px;
+}
+
+.price {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.image {
+  width: 120px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}

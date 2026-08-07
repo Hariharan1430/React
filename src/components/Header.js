@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { Header_LOGO } from "../utils/constants";
 import useStatus from "../utils/useStatus";
+import UserContaxt from "../utils/UserContext";
+import { useContext } from "react";
 
 const Header = () => {
+  const {initialName}=useContext(UserContaxt)
   const status=useStatus();
   return (
     <header className="header">
@@ -22,7 +25,7 @@ const Header = () => {
           <li><Link to="/about">About us</Link></li>
           <li><Link to="/contact">Contact</Link></li>
             <li><Link to="/grocery">Grocery</Link></li>
-          <li>Contact</li>
+          <li>{initialName}</li>
         </ul>
       </nav>
     </header>
