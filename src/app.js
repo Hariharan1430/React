@@ -11,6 +11,9 @@ import ResturantCard from "./components/ResturantCard";
 import Shimmer from "./components/shimmer";
 import UserContaxt from "./utils/UserContext";
 // import Grocery from "./components/Grocery";
+import { Provider } from "react-redux";
+import appstore from "./utils/appstore";
+import Cartdetails from "./components/Cartdetails";
 
 const Grocery=lazy(()=>import("./components/Grocery"));
 
@@ -25,6 +28,7 @@ const App = () => {
     setUsername(data.name)
   },[])
   return (
+    <Provider store={appstore}>
     <UserContaxt.Provider value={{initialName:username,setUsername}}> 
     <>
      {/* <UserContaxt.Provider value={{initialName:"Arun"}}>  */}
@@ -35,6 +39,7 @@ const App = () => {
       
     </>
     </UserContaxt.Provider>
+    </Provider>
   );
 };
 
@@ -57,6 +62,11 @@ const approuter=createBrowserRouter([
         
     path:"/",
     element:<MainContainer />
+  },
+   {
+        
+    path:"/cartdetails",
+    element:<Cartdetails />
   },
    {
         

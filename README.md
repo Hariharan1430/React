@@ -29,4 +29,8 @@ React Fiber → The engine that schedules and performs those updates efficiently
 14.linter for react rules
 15.optimising app use lazy loading for a component(chunking)
 16.Higher order component(how datalayer works with ui)
-
+17.lifting the stateup in react
+18.props drilling and context API
+19.Redux
+20.Correct way of select the particalur store(performance optimisation)
+21.Redux tool kit query

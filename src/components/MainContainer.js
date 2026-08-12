@@ -1,5 +1,5 @@
 import Cart from "./Cart";
-import { useEffect, useState,useContext} from "react";
+import { useEffect, useState, useContext } from "react";
 import Shimmer from "./shimmer";
 import { API_URL } from "../utils/constants";
 import { Link } from "react-router-dom";
@@ -12,7 +12,7 @@ const MainContainer = () => {
   const [allCardData, setAllCardData] = useState([]);
   const [search, setSearch] = useState("");
   const status = useStatus();
-const { initialName, setUsername } = useContext(UserContaxt);
+  const { initialName, setUsername } = useContext(UserContaxt);
 
   const VegCart = EnhanceComponent(Cart);
 
@@ -83,15 +83,15 @@ const { initialName, setUsername } = useContext(UserContaxt);
         </button>
         <div>
           <label>Setname</label>
-        <input
-  type="text"
-  placeholder="Enter name"
-  value={initialName}
-  onChange={(e) => setUsername(e.target.value)}
-/>
+          <input
+            type="text"
+            placeholder="Enter name"
+            value={initialName}
+            onChange={(e) => setUsername(e.target.value)}
+          />
         </div>
       </div>
-
+ 
       <div className="cardContainer">
         {carddata.map((res) => (
           <Link to={"/resturant/" + res.info.id} key={res.info.id}>

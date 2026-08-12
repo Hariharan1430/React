@@ -62,7 +62,13 @@ body{
 .navMenu li:hover{
     color:#ff5722;
 }
-
+.navMenu li a,
+.navMenu li a:visited,
+.navMenu li a:hover,
+.navMenu li a:active {
+  text-decoration: none;
+  color: inherit;
+}
 /* ================= MAIN ================= */
 
 .mainContainer{
@@ -303,4 +309,9 @@ body{
 
 .about-conatiner{
   min-height: 100vh;
+}
+.carddetails{
+  margin: auto;
+  width: 500px;
+  background-color: #ddd;
 }

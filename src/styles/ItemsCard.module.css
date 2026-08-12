@@ -28,9 +28,34 @@
   line-height: 1.5;
 }
 
+.imageContainer {
+  position: relative;
+  width: 120px;
+}
+
 .image {
   width: 120px;
   height: 100px;
   object-fit: cover;
   border-radius: 10px;
+  display: block;
+}
+
+.addbutton {
+  position: absolute;
+  left: 50%;
+  bottom: -12px;
+  transform: translateX(-50%);
+  background-color: green;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.addbutton:hover {
+  background-color: #008000;
 }
