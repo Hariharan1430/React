@@ -1,0 +1,125 @@
+.mainContainer {
+  width: 100%;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* Search Section */
+.searchBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.searchBar input[type="text"] {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.searchBar input[type="text"]:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
+}
+
+.filterBtn {
+  padding: 10px 18px;
+  background-color: #ff6b35;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.3s ease;
+}
+
+.filterBtn:hover {
+  background-color: #e65a28;
+}
+
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.userSection label {
+  font-weight: 600;
+  color: #333;
+}
+
+.userSection input {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+.userSection input:focus {
+  border-color: #ff6b35;
+  box-shadow: 0 0 5px rgba(255, 107, 53, 0.3);
+}
+
+/* Card Container */
+.cardContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.cardContainer a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .searchBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filterBtn {
+    width: 100%;
+  }
+
+  .userSection {
+    margin-left: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .userSection label {
+    margin-bottom: 5px;
+  }
+
+  .cardContainer {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .mainContainer {
+    padding: 15px;
+  }
+
+  .searchBar input,
+  .userSection input,
+  .filterBtn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .cardContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

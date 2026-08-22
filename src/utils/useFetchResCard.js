@@ -5,7 +5,7 @@ const useFetchResCard=(resid)=>{
   const[rescard,setrescard]=useState(null)
 
    useEffect(()=>{
-      fetchData()
+      fetchData() 
    },[])
 
    const fetchData=async ()=>{

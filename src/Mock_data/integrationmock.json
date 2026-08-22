@@ -1,0 +1,66 @@
+{
+  "status": true,
+  "message": "Restaurant Menu fetched successfully",
+  "data": {
+    "cards": [
+      {},
+      {},
+      {
+        "card": {
+          "card": {
+            "info": {
+              "id": "567890",
+              "name": "Chinese Dragon",
+              "cloudinaryImageId": "restaurant_image",
+              "cuisines": [
+                "Chinese",
+                "Asian"
+              ],
+              "costForTwoMessage": "₹400 for two",
+              "avgRating": 4.5,
+              "sla": {
+                "slaString": "30 mins"
+              }
+            }
+          }
+        }
+      },
+      {},
+      {
+        "groupedCard": {
+          "cardGroupMap": {
+            "REGULAR": {
+              "cards": [
+                {},
+                {},
+                {
+                  "card": {
+                    "card": {
+                      "@type": "type.googleapis.com/swiggy.presentation.food.v2.ItemCategory",
+                      "title": "Soups",
+                      "itemCards": [
+                        {
+                          "card": {
+                            "info": {
+                              "id": "item_409",
+                              "name": "Hot and Sour Soup",
+                              "category": "Soups",
+                              "description": "Spicy and tangy vegetable soup",
+                              "price": 12900,
+                              "defaultPrice": 12900,
+                              "imageId": "soup_image"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

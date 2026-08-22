@@ -1,0 +1,10 @@
+{
+  "info": {
+    "id": "123456",
+    "name": "Pizza Paradise",
+    "cloudinaryImageId": "abc123",
+    "cuisines": ["Pizza", "Italian", "Fast Food"],
+    "avgRating": 4.3,
+    "veg":true
+  }
+}

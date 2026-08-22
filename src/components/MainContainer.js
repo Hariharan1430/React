@@ -6,11 +6,13 @@ import { Link } from "react-router-dom";
 import useStatus from "../utils/useStatus";
 import UserContaxt from "../utils/UserContext";
 import EnhanceComponent from "./EnhanceComponent";
+import styles from "../styles/MainContainer.module.css";
 
 const MainContainer = () => {
   const [carddata, setcarddata] = useState([]);
   const [allCardData, setAllCardData] = useState([]);
   const [search, setSearch] = useState("");
+
   const status = useStatus();
   const { initialName, setUsername } = useContext(UserContaxt);
 
@@ -23,22 +25,25 @@ const MainContainer = () => {
   const fetchData = async () => {
     const data = await fetch(API_URL);
     const json = await data.json();
+    console.log(json)
+
     const restaurants =
       json?.data?.data?.cards?.[1]?.card?.card?.gridElements?.infoWithStyle
         ?.restaurants;
+
     setcarddata(restaurants);
     setAllCardData(restaurants);
   };
 
   if (status === false) {
-    return <h1>Your are offline!! Turn on network</h1>;
+    return <h1>You are offline!! Turn on network</h1>;
   }
 
   return carddata.length === 0 ? (
     <Shimmer />
   ) : (
-    <main className="mainContainer">
-      <div className="searchBar">
+    <main className={styles.mainContainer}>
+      <div className={styles.searchBar}>
         <input
           type="text"
           placeholder="Search your favourite restaurant..."
@@ -47,10 +52,12 @@ const MainContainer = () => {
         />
 
         <button
-          className="filter-btn"
+          className={styles.filterBtn}
           onClick={() => {
             const filteredRestaurants = allCardData.filter((restaurant) =>
-              restaurant.info.name.toLowerCase().includes(search.toLowerCase()),
+              restaurant.info.name
+                .toLowerCase()
+                .includes(search.toLowerCase())
             );
 
             setcarddata(filteredRestaurants);
@@ -60,10 +67,10 @@ const MainContainer = () => {
         </button>
 
         <button
-          className="filter-btn"
+          className={styles.filterBtn}
           onClick={() => {
             const filteredRestaurants = allCardData.filter(
-              (restaurant) => restaurant.info.avgRating > 4.1,
+              (restaurant) => restaurant.info.avgRating > 4.5
             );
 
             setcarddata(filteredRestaurants);
@@ -73,7 +80,7 @@ const MainContainer = () => {
         </button>
 
         <button
-          className="filter-btn"
+          className={styles.filterBtn}
           onClick={() => {
             setcarddata(allCardData);
             setSearch("");
@@ -81,8 +88,9 @@ const MainContainer = () => {
         >
           Reset
         </button>
-        <div>
-          <label>Setname</label>
+
+        <div className={styles.userSection}>
+          <label>Set Name</label>
           <input
             type="text"
             placeholder="Enter name"
@@ -91,8 +99,8 @@ const MainContainer = () => {
           />
         </div>
       </div>
- 
-      <div className="cardContainer">
+
+      <div className={styles.cardContainer}>
         {carddata.map((res) => (
           <Link to={"/resturant/" + res.info.id} key={res.info.id}>
             {res.info.veg ? (
